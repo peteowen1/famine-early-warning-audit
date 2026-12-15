@@ -124,7 +124,13 @@ def main() -> None:
     ax2.spines["right"].set_visible(False)
 
     fig.suptitle("Auditing FEWS NET Human Famine Forecasts vs Open Market-Price & Climate ML (10 Countries)", fontsize=13.0, fontweight="bold", x=0.07, ha="left", y=0.95)
-    fig.text(0.07, 0.02, "Sources: FEWS NET Data Warehouse (IPC Current Situation, Near/Medium Projections, Retail Staple Prices) + NASA POWER (2014–2026). Strictly trained <=2022, frozen OOS 2023–2026.", fontsize=8, color=MUTED)
+    fig.subplots_adjust(bottom=0.16)
+    fig.text(
+        0.07, 0.015,
+        "Metric: IPC 3+ = Crisis or worse food insecurity (4-month lead); ROC-AUC (higher = better) and LogLoss / LL (lower = better probability calibration).\n"
+        "Sources: FEWS NET Data Warehouse (IPC Current Situation, Near/Medium Projections, Retail Staple Prices) + NASA POWER (2014–2026). Strictly trained <=2022, frozen OOS 2023–2026.",
+        fontsize=7.6, color=MUTED,
+    )
     p = OUT_DIR / "01_famine_early_warning_audit.png"
     fig.savefig(p)
     plt.close(fig)
