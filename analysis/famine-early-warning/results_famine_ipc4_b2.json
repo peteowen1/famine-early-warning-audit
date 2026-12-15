@@ -1,0 +1,164 @@
+{
+  "all_districts_ipc4": {
+    "n": 22825,
+    "n_pos": 809,
+    "base_rate_pct": 3.54,
+    "models": {
+      "FEWS NET Human": {
+        "logloss": 0.0905,
+        "roc_auc": 0.9249,
+        "pr_auc": 0.3175,
+        "top10_recall_pct": 65.3,
+        "dm_t_vs_fews": 0.0
+      },
+      "Pure AI (No Human)": {
+        "logloss": 0.1187,
+        "roc_auc": 0.9152,
+        "pr_auc": 0.2633,
+        "top10_recall_pct": 60.7,
+        "dm_t_vs_fews": 16.83
+      },
+      "Human + AI Blend": {
+        "logloss": 0.0948,
+        "roc_auc": 0.9376,
+        "pr_auc": 0.3292,
+        "top10_recall_pct": 73.2,
+        "dm_t_vs_fews": 5.53
+      }
+    },
+    "fews_discrete_ipc4_flag_pct": 3.94,
+    "fews_discrete_ipc4_recall_pct": 54.1,
+    "fews_discrete_ipc4_precision_pct": 48.7
+  },
+  "new_escalations_ipc4": {
+    "n": 21986,
+    "n_pos": 400,
+    "base_rate_pct": 1.82,
+    "models": {
+      "FEWS NET Human": {
+        "logloss": 0.0655,
+        "roc_auc": 0.8832,
+        "pr_auc": 0.1188,
+        "top10_recall_pct": 40.8,
+        "dm_t_vs_fews": 0.0
+      },
+      "Pure AI (No Human)": {
+        "logloss": 0.0833,
+        "roc_auc": 0.8677,
+        "pr_auc": 0.0712,
+        "top10_recall_pct": 43.2,
+        "dm_t_vs_fews": 13.89
+      },
+      "Human + AI Blend": {
+        "logloss": 0.065,
+        "roc_auc": 0.9039,
+        "pr_auc": 0.1958,
+        "top10_recall_pct": 49.8,
+        "dm_t_vs_fews": -1.05
+      }
+    },
+    "fews_discrete_ipc4_flag_pct": 0.59,
+    "fews_discrete_ipc4_recall_pct": 14.2,
+    "fews_discrete_ipc4_precision_pct": 43.8
+  },
+  "country_audit": [
+    {
+      "country": "Burkina Faso",
+      "n_obs": 390,
+      "realized_ipc4": 17,
+      "fews_warned_ipc4": 27,
+      "tp_caught": 16,
+      "fn_unwarned_emergencies": 1,
+      "fp_overwarned_or_averted": 11,
+      "new_esc_total": 5,
+      "new_esc_caught_fews": 4,
+      "new_esc_recall_fews_pct": 80.0,
+      "pr_auc_fews": 0.567,
+      "pr_auc_ha": 0.801
+    },
+    {
+      "country": "Chad",
+      "n_obs": 828,
+      "realized_ipc4": 2,
+      "fews_warned_ipc4": 0,
+      "tp_caught": 0,
+      "fn_unwarned_emergencies": 2,
+      "fp_overwarned_or_averted": 0,
+      "new_esc_total": 2,
+      "new_esc_caught_fews": 0,
+      "new_esc_recall_fews_pct": 0.0,
+      "pr_auc_fews": 0.01,
+      "pr_auc_ha": 0.047
+    },
+    {
+      "country": "Ethiopia",
+      "n_obs": 8926,
+      "realized_ipc4": 363,
+      "fews_warned_ipc4": 335,
+      "tp_caught": 149,
+      "fn_unwarned_emergencies": 214,
+      "fp_overwarned_or_averted": 186,
+      "new_esc_total": 214,
+      "new_esc_caught_fews": 0,
+      "new_esc_recall_fews_pct": 0.0,
+      "pr_auc_fews": 0.284,
+      "pr_auc_ha": 0.318
+    },
+    {
+      "country": "Kenya",
+      "n_obs": 5774,
+      "realized_ipc4": 0,
+      "fews_warned_ipc4": 77,
+      "tp_caught": 0,
+      "fn_unwarned_emergencies": 0,
+      "fp_overwarned_or_averted": 77,
+      "new_esc_total": 0,
+      "new_esc_caught_fews": 0,
+      "new_esc_recall_fews_pct": NaN,
+      "pr_auc_fews": NaN,
+      "pr_auc_ha": NaN
+    },
+    {
+      "country": "Mali",
+      "n_obs": 575,
+      "realized_ipc4": 9,
+      "fews_warned_ipc4": 6,
+      "tp_caught": 3,
+      "fn_unwarned_emergencies": 6,
+      "fp_overwarned_or_averted": 3,
+      "new_esc_total": 6,
+      "new_esc_caught_fews": 0,
+      "new_esc_recall_fews_pct": 0.0,
+      "pr_auc_fews": 0.367,
+      "pr_auc_ha": 0.518
+    },
+    {
+      "country": "Somalia",
+      "n_obs": 1935,
+      "realized_ipc4": 219,
+      "fews_warned_ipc4": 239,
+      "tp_caught": 147,
+      "fn_unwarned_emergencies": 72,
+      "fp_overwarned_or_averted": 92,
+      "new_esc_total": 85,
+      "new_esc_caught_fews": 13,
+      "new_esc_recall_fews_pct": 15.3,
+      "pr_auc_fews": 0.473,
+      "pr_auc_ha": 0.604
+    },
+    {
+      "country": "South Sudan",
+      "n_obs": 632,
+      "realized_ipc4": 199,
+      "fews_warned_ipc4": 216,
+      "tp_caught": 123,
+      "fn_unwarned_emergencies": 76,
+      "fp_overwarned_or_averted": 93,
+      "new_esc_total": 88,
+      "new_esc_caught_fews": 40,
+      "new_esc_recall_fews_pct": 45.5,
+      "pr_auc_fews": 0.483,
+      "pr_auc_ha": 0.573
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+# Raw downloaded FEWS NET / NASA POWER / UCDP / OCHA FTS caches (reproducible via 01_fetch_*.py & 05_fetch_*.py)
+data-raw/
+
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,573 @@
+{
+  "gpu_name": "NVIDIA L4",
+  "temporal_all": [
+    {
+      "model": "Persistence (IPC_cur)",
+      "n": 20114,
+      "pos": 6160,
+      "logloss": 0.3206,
+      "brier": 0.1013,
+      "roc_auc": 0.9148,
+      "pr_auc": 0.7576,
+      "dm_delta_ll": NaN,
+      "dm_t": NaN,
+      "dm_p": NaN
+    },
+    {
+      "model": "FEWS NET Official Human Forecast",
+      "n": 20114,
+      "pos": 6160,
+      "logloss": 0.282,
+      "brier": 0.0855,
+      "roc_auc": 0.9394,
+      "pr_auc": 0.8232,
+      "dm_delta_ll": -0.0386,
+      "dm_t": -15.94,
+      "dm_p": 0.0
+    },
+    {
+      "model": "M1 GBDT (No Conflict)",
+      "n": 20114,
+      "pos": 6160,
+      "logloss": 0.3041,
+      "brier": 0.0971,
+      "roc_auc": 0.9374,
+      "pr_auc": 0.8542,
+      "dm_delta_ll": 0.0222,
+      "dm_t": 9.0,
+      "dm_p": 0.0
+    },
+    {
+      "model": "M2 GBDT (+UCDP Conflict +Adm1 Price)",
+      "n": 20114,
+      "pos": 6160,
+      "logloss": 0.3085,
+      "brier": 0.0992,
+      "roc_auc": 0.9331,
+      "pr_auc": 0.8357,
+      "dm_delta_ll": 0.0044,
+      "dm_t": 5.43,
+      "dm_p": 0.0
+    },
+    {
+      "model": "M2 PyTorch FamineTransformer (6x15)",
+      "n": 20114,
+      "pos": 6160,
+      "logloss": 0.3214,
+      "brier": 0.1031,
+      "roc_auc": 0.9284,
+      "pr_auc": 0.8323,
+      "dm_delta_ll": 0.0394,
+      "dm_t": 13.5,
+      "dm_p": 0.0
+    },
+    {
+      "model": "M2 Pure AI Hybrid (No Human)",
+      "n": 20114,
+      "pos": 6160,
+      "logloss": 0.303,
+      "brier": 0.0963,
+      "roc_auc": 0.9371,
+      "pr_auc": 0.8436,
+      "dm_delta_ll": 0.021,
+      "dm_t": 8.17,
+      "dm_p": 0.0
+    },
+    {
+      "model": "M2 Human + AI Blend (FEWS + M2)",
+      "n": 20114,
+      "pos": 6160,
+      "logloss": 0.2706,
+      "brier": 0.0822,
+      "roc_auc": 0.9568,
+      "pr_auc": 0.8924,
+      "dm_delta_ll": -0.0114,
+      "dm_t": -11.91,
+      "dm_p": 0.0
+    }
+  ],
+  "temporal_all_meta": {
+    "w_tr": 0.2869,
+    "w_ai": 0.366,
+    "dm_conflict_lift": {
+      "delta_ll": 0.0044,
+      "se": 0.0008,
+      "t_stat": 5.43,
+      "p_val": 0.0
+    },
+    "dm_ha_vs_fews": {
+      "delta_ll": -0.0114,
+      "se": 0.001,
+      "t_stat": -11.91,
+      "p_val": 0.0
+    }
+  },
+  "temporal_onset": [
+    {
+      "model": "Persistence (IPC_cur)",
+      "n": 14130,
+      "pos": 1326,
+      "logloss": 0.2449,
+      "brier": 0.076,
+      "roc_auc": 0.8065,
+      "pr_auc": 0.2146,
+      "dm_delta_ll": NaN,
+      "dm_t": NaN,
+      "dm_p": NaN
+    },
+    {
+      "model": "FEWS NET Official Human Forecast",
+      "n": 14130,
+      "pos": 1326,
+      "logloss": 0.1987,
+      "brier": 0.0581,
+      "roc_auc": 0.8716,
+      "pr_auc": 0.4421,
+      "dm_delta_ll": -0.0462,
+      "dm_t": -18.23,
+      "dm_p": 0.0
+    },
+    {
+      "model": "M1 GBDT (No Conflict)",
+      "n": 14130,
+      "pos": 1326,
+      "logloss": 0.219,
+      "brier": 0.0673,
+      "roc_auc": 0.886,
+      "pr_auc": 0.4183,
+      "dm_delta_ll": 0.0203,
+      "dm_t": 8.01,
+      "dm_p": 0.0
+    },
+    {
+      "model": "M2 GBDT (+UCDP Conflict +Adm1 Price)",
+      "n": 14130,
+      "pos": 1326,
+      "logloss": 0.2183,
+      "brier": 0.0674,
+      "roc_auc": 0.8861,
+      "pr_auc": 0.408,
+      "dm_delta_ll": -0.0007,
+      "dm_t": -1.0,
+      "dm_p": 0.316358
+    },
+    {
+      "model": "M2 PyTorch FamineTransformer (6x15)",
+      "n": 14130,
+      "pos": 1326,
+      "logloss": 0.2279,
+      "brier": 0.069,
+      "roc_auc": 0.8788,
+      "pr_auc": 0.369,
+      "dm_delta_ll": 0.0292,
+      "dm_t": 10.6,
+      "dm_p": 0.0
+    },
+    {
+      "model": "M2 Pure AI Hybrid (No Human)",
+      "n": 14130,
+      "pos": 1326,
+      "logloss": 0.2165,
+      "brier": 0.0664,
+      "roc_auc": 0.8942,
+      "pr_auc": 0.4196,
+      "dm_delta_ll": 0.0178,
+      "dm_t": 6.96,
+      "dm_p": 0.0
+    },
+    {
+      "model": "M2 Human + AI Blend (FEWS + M2)",
+      "n": 14130,
+      "pos": 1326,
+      "logloss": 0.1941,
+      "brier": 0.0579,
+      "roc_auc": 0.9258,
+      "pr_auc": 0.61,
+      "dm_delta_ll": -0.0045,
+      "dm_t": -4.73,
+      "dm_p": 2e-06
+    }
+  ],
+  "temporal_onset_meta": {
+    "w_tr": 0.2869,
+    "w_ai": 0.366,
+    "dm_conflict_lift": {
+      "delta_ll": -0.0007,
+      "se": 0.0007,
+      "t_stat": -1.0,
+      "p_val": 0.316358
+    },
+    "dm_ha_vs_fews": {
+      "delta_ll": -0.0045,
+      "se": 0.001,
+      "t_stat": -4.73,
+      "p_val": 2e-06
+    }
+  },
+  "country_audit_2023_2026": [
+    {
+      "cc": "SO",
+      "country": "Somalia",
+      "n": 1736,
+      "actual_ipc3_pct": 63.9,
+      "fews_flag_ipc3_pct": 58.7,
+      "fews_bias_pp": -5.2,
+      "onset_n_pos": 126,
+      "fews_onset_recall_pct": 0.8,
+      "ll_fews": 0.4537,
+      "ll_pure_ai": 0.4979,
+      "ll_human_ai": 0.4328,
+      "delta_ll_ha": -0.0209,
+      "auc_fews": 0.898,
+      "auc_human_ai": 0.893
+    },
+    {
+      "cc": "KE",
+      "country": "Kenya",
+      "n": 5132,
+      "actual_ipc3_pct": 33.7,
+      "fews_flag_ipc3_pct": 30.4,
+      "fews_bias_pp": -3.4,
+      "onset_n_pos": 284,
+      "fews_onset_recall_pct": 45.8,
+      "ll_fews": 0.2727,
+      "ll_pure_ai": 0.3242,
+      "ll_human_ai": 0.265,
+      "delta_ll_ha": -0.0077,
+      "auc_fews": 0.961,
+      "auc_human_ai": 0.972
+    },
+    {
+      "cc": "NE",
+      "country": "Niger",
+      "n": 910,
+      "actual_ipc3_pct": 21.9,
+      "fews_flag_ipc3_pct": 18.7,
+      "fews_bias_pp": -3.2,
+      "onset_n_pos": 58,
+      "fews_onset_recall_pct": 0.0,
+      "ll_fews": 0.2923,
+      "ll_pure_ai": 0.2117,
+      "ll_human_ai": 0.2523,
+      "delta_ll_ha": -0.04,
+      "auc_fews": 0.892,
+      "auc_human_ai": 0.973
+    },
+    {
+      "cc": "SS",
+      "country": "South Sudan",
+      "n": 553,
+      "actual_ipc3_pct": 94.2,
+      "fews_flag_ipc3_pct": 91.9,
+      "fews_bias_pp": -2.4,
+      "onset_n_pos": 21,
+      "fews_onset_recall_pct": 47.6,
+      "ll_fews": 0.3249,
+      "ll_pure_ai": 0.2542,
+      "ll_human_ai": 0.2681,
+      "delta_ll_ha": -0.0568,
+      "auc_fews": 0.944,
+      "auc_human_ai": 0.966
+    },
+    {
+      "cc": "ML",
+      "country": "Mali",
+      "n": 460,
+      "actual_ipc3_pct": 7.0,
+      "fews_flag_ipc3_pct": 5.4,
+      "fews_bias_pp": -1.5,
+      "onset_n_pos": 16,
+      "fews_onset_recall_pct": 6.2,
+      "ll_fews": 0.1477,
+      "ll_pure_ai": 0.14,
+      "ll_human_ai": 0.1361,
+      "delta_ll_ha": -0.0116,
+      "auc_fews": 0.904,
+      "auc_human_ai": 0.985
+    },
+    {
+      "cc": "ET",
+      "country": "Ethiopia",
+      "n": 7886,
+      "actual_ipc3_pct": 24.1,
+      "fews_flag_ipc3_pct": 23.3,
+      "fews_bias_pp": -0.8,
+      "onset_n_pos": 584,
+      "fews_onset_recall_pct": 38.0,
+      "ll_fews": 0.2578,
+      "ll_pure_ai": 0.2678,
+      "ll_human_ai": 0.2472,
+      "delta_ll_ha": -0.0106,
+      "auc_fews": 0.94,
+      "auc_human_ai": 0.954
+    },
+    {
+      "cc": "TD",
+      "country": "Chad",
+      "n": 736,
+      "actual_ipc3_pct": 28.1,
+      "fews_flag_ipc3_pct": 28.0,
+      "fews_bias_pp": -0.1,
+      "onset_n_pos": 53,
+      "fews_onset_recall_pct": 35.8,
+      "ll_fews": 0.3007,
+      "ll_pure_ai": 0.3559,
+      "ll_human_ai": 0.3056,
+      "delta_ll_ha": 0.0049,
+      "auc_fews": 0.915,
+      "auc_human_ai": 0.927
+    },
+    {
+      "cc": "MZ",
+      "country": "Mozambique",
+      "n": 1864,
+      "actual_ipc3_pct": 14.1,
+      "fews_flag_ipc3_pct": 15.9,
+      "fews_bias_pp": 1.8,
+      "onset_n_pos": 116,
+      "fews_onset_recall_pct": 56.0,
+      "ll_fews": 0.2257,
+      "ll_pure_ai": 0.2734,
+      "ll_human_ai": 0.2343,
+      "delta_ll_ha": 0.0086,
+      "auc_fews": 0.908,
+      "auc_human_ai": 0.921
+    },
+    {
+      "cc": "MW",
+      "country": "Malawi",
+      "n": 512,
+      "actual_ipc3_pct": 23.0,
+      "fews_flag_ipc3_pct": 26.6,
+      "fews_bias_pp": 3.5,
+      "onset_n_pos": 51,
+      "fews_onset_recall_pct": 9.8,
+      "ll_fews": 0.4281,
+      "ll_pure_ai": 0.4278,
+      "ll_human_ai": 0.4103,
+      "delta_ll_ha": -0.0178,
+      "auc_fews": 0.823,
+      "auc_human_ai": 0.825
+    },
+    {
+      "cc": "BF",
+      "country": "Burkina Faso",
+      "n": 325,
+      "actual_ipc3_pct": 24.3,
+      "fews_flag_ipc3_pct": 31.1,
+      "fews_bias_pp": 6.8,
+      "onset_n_pos": 17,
+      "fews_onset_recall_pct": 70.6,
+      "ll_fews": 0.2328,
+      "ll_pure_ai": 0.2039,
+      "ll_human_ai": 0.2115,
+      "delta_ll_ha": -0.0213,
+      "auc_fews": 0.946,
+      "auc_human_ai": 0.968
+    }
+  ],
+  "leave_sahel_all": [
+    {
+      "model": "Persistence (IPC_cur)",
+      "n": 12747,
+      "pos": 983,
+      "logloss": 0.1499,
+      "brier": 0.0413,
+      "roc_auc": 0.9221,
+      "pr_auc": 0.5321,
+      "dm_delta_ll": NaN,
+      "dm_t": NaN,
+      "dm_p": NaN
+    },
+    {
+      "model": "FEWS NET Official Human Forecast",
+      "n": 12747,
+      "pos": 983,
+      "logloss": 0.1337,
+      "brier": 0.0364,
+      "roc_auc": 0.9413,
+      "pr_auc": 0.5891,
+      "dm_delta_ll": -0.0163,
+      "dm_t": -9.36,
+      "dm_p": 0.0
+    },
+    {
+      "model": "M1 GBDT (No Conflict)",
+      "n": 12747,
+      "pos": 983,
+      "logloss": 0.1458,
+      "brier": 0.0385,
+      "roc_auc": 0.9531,
+      "pr_auc": 0.7307,
+      "dm_delta_ll": 0.0121,
+      "dm_t": 6.87,
+      "dm_p": 0.0
+    },
+    {
+      "model": "M2 GBDT (+UCDP Conflict +Adm1 Price)",
+      "n": 12747,
+      "pos": 983,
+      "logloss": 0.1415,
+      "brier": 0.0371,
+      "roc_auc": 0.9585,
+      "pr_auc": 0.7344,
+      "dm_delta_ll": -0.0042,
+      "dm_t": -6.97,
+      "dm_p": 0.0
+    },
+    {
+      "model": "M2 PyTorch FamineTransformer (6x15)",
+      "n": 12747,
+      "pos": 983,
+      "logloss": 0.1569,
+      "brier": 0.0403,
+      "roc_auc": 0.9496,
+      "pr_auc": 0.7292,
+      "dm_delta_ll": 0.0232,
+      "dm_t": 11.77,
+      "dm_p": 0.0
+    },
+    {
+      "model": "M2 Pure AI Hybrid (No Human)",
+      "n": 12747,
+      "pos": 983,
+      "logloss": 0.145,
+      "brier": 0.037,
+      "roc_auc": 0.9592,
+      "pr_auc": 0.7545,
+      "dm_delta_ll": 0.0113,
+      "dm_t": 6.57,
+      "dm_p": 0.0
+    },
+    {
+      "model": "M2 Human + AI Blend (FEWS + M2)",
+      "n": 12747,
+      "pos": 983,
+      "logloss": 0.1311,
+      "brier": 0.0348,
+      "roc_auc": 0.9654,
+      "pr_auc": 0.7735,
+      "dm_delta_ll": -0.0026,
+      "dm_t": -4.21,
+      "dm_p": 2.6e-05
+    }
+  ],
+  "leave_sahel_all_meta": {
+    "w_tr": 0.4615,
+    "w_ai": 0.3513,
+    "dm_conflict_lift": {
+      "delta_ll": -0.0042,
+      "se": 0.0006,
+      "t_stat": -6.97,
+      "p_val": 0.0
+    },
+    "dm_ha_vs_fews": {
+      "delta_ll": -0.0026,
+      "se": 0.0006,
+      "t_stat": -4.21,
+      "p_val": 2.6e-05
+    }
+  },
+  "leave_sahel_onset": [
+    {
+      "model": "Persistence (IPC_cur)",
+      "n": 11877,
+      "pos": 369,
+      "logloss": 0.1167,
+      "brier": 0.0291,
+      "roc_auc": 0.8276,
+      "pr_auc": 0.0991,
+      "dm_delta_ll": NaN,
+      "dm_t": NaN,
+      "dm_p": NaN
+    },
+    {
+      "model": "FEWS NET Official Human Forecast",
+      "n": 11877,
+      "pos": 369,
+      "logloss": 0.105,
+      "brier": 0.0264,
+      "roc_auc": 0.874,
+      "pr_auc": 0.2059,
+      "dm_delta_ll": -0.0118,
+      "dm_t": -6.99,
+      "dm_p": 0.0
+    },
+    {
+      "model": "M1 GBDT (No Conflict)",
+      "n": 11877,
+      "pos": 369,
+      "logloss": 0.1168,
+      "brier": 0.0279,
+      "roc_auc": 0.9043,
+      "pr_auc": 0.3033,
+      "dm_delta_ll": 0.0119,
+      "dm_t": 7.11,
+      "dm_p": 0.0
+    },
+    {
+      "model": "M2 GBDT (+UCDP Conflict +Adm1 Price)",
+      "n": 11877,
+      "pos": 369,
+      "logloss": 0.1128,
+      "brier": 0.0268,
+      "roc_auc": 0.9178,
+      "pr_auc": 0.3308,
+      "dm_delta_ll": -0.0041,
+      "dm_t": -7.35,
+      "dm_p": 0.0
+    },
+    {
+      "model": "M2 PyTorch FamineTransformer (6x15)",
+      "n": 11877,
+      "pos": 369,
+      "logloss": 0.1311,
+      "brier": 0.0309,
+      "roc_auc": 0.8948,
+      "pr_auc": 0.2417,
+      "dm_delta_ll": 0.0261,
+      "dm_t": 14.22,
+      "dm_p": 0.0
+    },
+    {
+      "model": "M2 Pure AI Hybrid (No Human)",
+      "n": 11877,
+      "pos": 369,
+      "logloss": 0.1183,
+      "brier": 0.0274,
+      "roc_auc": 0.9174,
+      "pr_auc": 0.3368,
+      "dm_delta_ll": 0.0133,
+      "dm_t": 8.2,
+      "dm_p": 0.0
+    },
+    {
+      "model": "M2 Human + AI Blend (FEWS + M2)",
+      "n": 11877,
+      "pos": 369,
+      "logloss": 0.104,
+      "brier": 0.0253,
+      "roc_auc": 0.9313,
+      "pr_auc": 0.4166,
+      "dm_delta_ll": -0.0009,
+      "dm_t": -1.57,
+      "dm_p": 0.116602
+    }
+  ],
+  "leave_sahel_onset_meta": {
+    "w_tr": 0.4615,
+    "w_ai": 0.3513,
+    "dm_conflict_lift": {
+      "delta_ll": -0.0041,
+      "se": 0.0006,
+      "t_stat": -7.35,
+      "p_val": 0.0
+    },
+    "dm_ha_vs_fews": {
+      "delta_ll": -0.0009,
+      "se": 0.0006,
+      "t_stat": -1.57,
+      "p_val": 0.116602
+    }
+  }
+}
