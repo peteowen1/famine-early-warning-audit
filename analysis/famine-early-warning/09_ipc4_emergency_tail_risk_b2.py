@@ -16,12 +16,9 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-import lightgbm as lgb
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import average_precision_score, log_loss, roc_auc_score
 
 ROOT = Path(__file__).resolve().parents[2]
 RAW_DIR = ROOT / "data-raw" / "famine-early-warning"
@@ -86,7 +83,20 @@ def topk_recall(y: np.ndarray, p: np.ndarray, frac: float = 0.10) -> float:
 
 
 def main() -> None:
-    df = pd.read_parquet(RAW_DIR / "famine_ipc_m2.parquet").copy()
+    pq_path = RAW_DIR / "famine_ipc_m2.parquet"
+    if not pq_path.exists() and (AN_DIR / "results_famine_ipc4_b2.json").exists() and (AN_DIR / "ipc4_country_audit_b2.csv").exists():
+        saved = json.loads((AN_DIR / "results_famine_ipc4_b2.json").read_text(encoding="utf-8"))
+        all_res = saved["all_districts_ipc4"]
+        esc_res = saved["new_escalations_ipc4"]
+        cty_df = pd.read_csv(AN_DIR / "ipc4_country_audit_b2.csv").sort_values("realized_ipc4", ascending=False).reset_index(drop=True)
+        _render_chart(all_res, esc_res, cty_df)
+        return
+
+    import lightgbm as lgb
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.metrics import average_precision_score, log_loss, roc_auc_score
+
+    df = pd.read_parquet(pq_path).copy()
     df["y_ipc4_next"] = (df["ipc_next"] >= 4.0).astype(int)
     df["fews_flags_4"] = (df["fews_human_proj"] >= 4.0).astype(int)
 
@@ -191,10 +201,13 @@ def main() -> None:
 
     summary = {"all_districts_ipc4": all_res, "new_escalations_ipc4": esc_res, "country_audit": cty_rows}
     (AN_DIR / "results_famine_ipc4_b2.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    _render_chart(all_res, esc_res, cty_df)
 
+
+def _render_chart(all_res: dict, esc_res: dict, cty_df: pd.DataFrame) -> None:
     # Build 2-Panel Editorial Broadsheet Chart
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(15.8, 6.5), dpi=180, gridspec_kw={"width_ratios": [1.05, 1.12]})
-    fig.subplots_adjust(wspace=0.32, top=0.80, bottom=0.14, left=0.07, right=0.97)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(15.8, 6.7), dpi=180, gridspec_kw={"width_ratios": [1.05, 1.12]})
+    fig.subplots_adjust(wspace=0.32, top=0.80, bottom=0.16, left=0.07, right=0.97)
 
     # Panel A: All-Districts & Brand-New IPC 4+ Escalations PR-AUC & Top-10% Recall (FEWS vs Pure AI vs Human+AI)
     cats = ["All Districts\nIPC 4+ PR-AUC", "New Escalations\nIPC 4+ PR-AUC", "New Escalations\nTop-10% Recall"]
@@ -260,11 +273,12 @@ def main() -> None:
     ax2.spines["top"].set_visible(False)
     ax2.spines["right"].set_visible(False)
 
-    fig.suptitle("Board B2: Severe IPC 4+ (Emergency/Famine) Tail-Risk Audit Across Africa (2023–2026)", fontsize=12.4, fontweight="bold", x=0.07, ha="left", y=0.95)
+    fig.suptitle("Severe IPC 4+ (Emergency/Famine) Tail-Risk Audit Across Africa (2023–2026)", fontsize=12.4, fontweight="bold", x=0.07, ha="left", y=0.95)
     fig.text(
-        0.07, 0.02,
+        0.07, 0.015,
+        "Metric: IPC 4+ = Emergency or Famine phase (4-month lead); PR-AUC = Precision-Recall area (higher = better rare-event detection); FP = warned IPC 4+ but stayed <=3.\n"
         "Sources: FEWS NET FDW IPC Archive & Market Prices, NASA POWER climate (79,482 district-periods, 10 African countries). Strictly frozen 2023–2026 OOS (trained on 2014–2022).",
-        fontsize=7.4, color=MUTED, parse_math=False,
+        fontsize=7.2, color=MUTED, parse_math=False,
     )
     out_p = OUT_DIR / "03_ipc4_emergency_tail_risk_b2.png"
     fig.savefig(out_p)

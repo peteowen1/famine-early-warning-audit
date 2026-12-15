@@ -51,8 +51,8 @@ def main() -> None:
     cdf = cdf.sort_values("fews_onset_recall_pct", ascending=True).reset_index(drop=True)
     y_pos = np.arange(len(cdf))
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14.0, 6.0), dpi=180, sharey=True)
-    fig.subplots_adjust(wspace=0.14, top=0.81, bottom=0.14, left=0.12, right=0.97)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14.0, 6.2), dpi=180, sharey=True)
+    fig.subplots_adjust(wspace=0.14, top=0.81, bottom=0.16, left=0.12, right=0.97)
 
     # Panel A: FEWS NET New-Crisis Onset Recall (%) + overall bias callout
     colors_a = [RUST if r < 15.0 else (GOLD if r < 45.0 else TEAL) for r in cdf["fews_onset_recall_pct"]]
@@ -87,7 +87,7 @@ def main() -> None:
         ax2.plot([a_f, a_h], [idx, idx], color=c_seg, linewidth=2.4, zorder=2)
 
     ax2.scatter(cdf["auc_fews"], y_pos, color=GOLD, edgecolor=INK, s=75, zorder=4, label="FEWS NET Human Experts")
-    ax2.scatter(cdf["auc_human_ai"], y_pos, color=TEAL, edgecolor=INK, s=85, zorder=5, label="M2 Human + AI Blend")
+    ax2.scatter(cdf["auc_human_ai"], y_pos, color=TEAL, edgecolor=INK, s=85, zorder=5, label="Human + AI Blend")
 
     for idx, row in cdf.iterrows():
         a_f = row["auc_fews"]
@@ -106,7 +106,7 @@ def main() -> None:
     ax2.set_xlim(0.80, 1.05)
     ax2.set_xticks([0.80, 0.85, 0.90, 0.95, 1.00])
     ax2.set_xlabel("All-District IPC 3+ ROC-AUC (2023–2026 Frozen OOS)", fontsize=9.2)
-    ax2.set_title("B. Country-by-Country Gain from M2 Human + AI Blend\nHigher AUC & Negative ΔLL = Better (Improves 9/10 AUC, 8/10 LogLoss)", fontsize=9.8, fontweight="bold", loc="left", pad=10)
+    ax2.set_title("B. Country-by-Country Gain from Human + AI Blend\nHigher AUC & Negative ΔLL = Better (Improves 9/10 AUC, 8/10 LogLoss)", fontsize=9.8, fontweight="bold", loc="left", pad=10)
     ax2.legend(frameon=True, facecolor=BG, edgecolor=GRID, fontsize=8.3, loc="lower left", bbox_to_anchor=(0.01, 0.02))
     ax2.grid(axis="y", visible=False)
     ax2.spines["top"].set_visible(False)
@@ -122,9 +122,10 @@ def main() -> None:
 
     fig.suptitle("Where Human Famine Forecasters Miss New Crises — and Where Open ML Helps Most", fontsize=13.0, fontweight="bold", x=0.12, ha="left", y=0.95)
     fig.text(
-        0.12, 0.02,
+        0.12, 0.015,
+        "Metric: IPC 3+ = Crisis or worse food insecurity; ROC-AUC & PR-AUC (higher = better); ΔLL = LogLoss change vs FEWS NET (negative = better calibration).\n"
         "Sources: FEWS NET Data Warehouse (IPC 2014–2026, 20,114 OOS district-periods), UCDP GED v25.1 via HDX (16,579 conflict events, masked post-2024), NASA POWER. Trained <=2022.",
-        fontsize=8.0, color=MUTED,
+        fontsize=7.5, color=MUTED,
     )
     out_p = OUT_DIR / "02_fews_country_bias_audit.png"
     fig.savefig(out_p)

@@ -144,8 +144,8 @@ def main() -> None:
     }, indent=2), encoding="utf-8")
 
     # Build 2-Panel Editorial Broadsheet Chart
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(15.8, 6.5), dpi=180, gridspec_kw={"width_ratios": [1.08, 1.08]})
-    fig.subplots_adjust(wspace=0.30, top=0.80, bottom=0.14, left=0.11, right=0.97)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(15.8, 6.7), dpi=180, gridspec_kw={"width_ratios": [1.08, 1.08]})
+    fig.subplots_adjust(wspace=0.30, top=0.80, bottom=0.16, left=0.11, right=0.97)
 
     # Panel A: 2023 vs 2025 Humanitarian Funding Cliff (UN OCHA FTS Live Data!)
     y = np.arange(len(df))
@@ -190,11 +190,12 @@ def main() -> None:
     ax2.spines["top"].set_visible(False)
     ax2.spines["right"].set_visible(False)
 
-    fig.suptitle("Wave 2 W2-4: Live UN OCHA Humanitarian Aid Flows vs FEWS NET Famine Warnings (2023–2025)", fontsize=12.3, fontweight="bold", x=0.07, ha="left", y=0.95)
+    fig.suptitle("Live UN OCHA Humanitarian Aid Flows vs FEWS NET Famine Warnings (2023–2025)", fontsize=12.3, fontweight="bold", x=0.07, ha="left", y=0.95)
     fig.text(
-        0.07, 0.02,
-        "Sources: Live UN OCHA Financial Tracking Service (FTS) Public API (`api.hpc.tools/v1/public/fts/flow`, 2023–2025 incoming funding totals) × Board B2 FEWS NET IPC 4+ audit.",
-        fontsize=7.3, color=MUTED, parse_math=False,
+        0.07, 0.015,
+        "Metric: IPC 4+ = Emergency/Famine; FP = warned IPC 4+ that stayed <=3 (potentially aid-averted); FN = unwarned emergencies (missed despite aid flows).\n"
+        "Sources: Live UN OCHA Financial Tracking Service (FTS) Public API (api.hpc.tools/v1/public/fts/flow, 2023–2025 incoming funding totals) × FEWS NET IPC 4+ audit.",
+        fontsize=7.2, color=MUTED, parse_math=False,
     )
     out_p = OUT_DIR / "04_ocha_fts_aid_vs_fews_w24.png"
     fig.savefig(out_p)

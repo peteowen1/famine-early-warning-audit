@@ -2,7 +2,9 @@
 
 Strictly out-of-sample evaluation of **FEWS NET's official human-expert famine projections** against realised `IPC 3+` (Crisis / Emergency / Famine) and `IPC 4+` (Emergency tail risk) outcomes across **10 African crisis countries (`2014-2026`, `79,482` subnational district-periods, `6,254` districts)**, paired with a causal spatiotemporal Human + AI early-warning ensemble and an audit of **train/serve data-staleness failure modes** and **OCHA FTS humanitarian aid flows**.
 
-Companion repo to [`charity-ce-uncertainty`](https://github.com/peteowen1/charity-ce-uncertainty) and [`givewell-lookback-audit`](https://github.com/peteowen1/givewell-lookback-audit).
+Companion repo to [`charity-ce-uncertainty`](https://github.com/peteowen1/charity-ce-uncertainty), [`givewell-lookback-audit`](https://github.com/peteowen1/givewell-lookback-audit), and [`eyesight-cea-australia`](https://github.com/peteowen1/eyesight-cea-australia).
+
+> **How to read the metrics:** **IPC 3+** = Integrated Food Security Phase Classification Crisis or worse (4-month lead); **IPC 4+** = Emergency or Famine; **PR-AUC** = Precision-Recall area (best metric for rare crisis onsets; higher = better); **LogLoss** = probabilistic calibration error (lower = better).
 
 ---
 
@@ -31,7 +33,7 @@ Added `16,579` georeferenced **UCDP GED v25.1** armed-conflict events (`422,097`
 
 ![FEWS NET 10-country bias and onset recall audit](analysis/famine-early-warning/output/02_fews_country_bias_audit.png)
 
-### 3. `IPC 4+` Emergency Tail Risk (`B2`) & OCHA FTS Humanitarian Aid Flows (`W24`)
+### 3. `IPC 4+` Emergency Tail Risk & OCHA FTS Humanitarian Aid Flows
 - **`IPC 4+` Emergency Tail Risk (`N = 22,825`, `809` Emergencies; `21,986` non-IPC4 districts with `400` new escalations):** FEWS NET caught only **`14.2%`** of new `IPC 4+` escalations (including **`0/214`** in Ethiopia and **`0/6`** in Mali). Human + AI raised new-escalation PR-AUC from `0.1188` to **`0.1958`** (**`+64.8%`**) and top-10% recall from `40.8%` to **`49.8%`**.
 - **OCHA FTS Aid Flows (`2023 -> 2025`):** Total humanitarian aid across the 10 crisis countries fell **`-41.4%`** (`$6.86B` -> `$4.02B`; Ethiopia `-58.6%`, Somalia `-59.8%`, Kenya `-58.3%`), with strong cross-country correlation between aid volume and FEWS NET averted/over-warned emergencies (`r = 0.804`) as well as unwarned emergencies (`r = 0.812`).
 
